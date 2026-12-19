@@ -26,6 +26,7 @@
         buy: 'Buy Full Bundle',
         regular: 'Regular price',
     };
+    const regularPrice = `<del aria-label="${copy.regular} $39" class="text-base font-normal text-neutral-400" style="text-decoration-line: line-through; text-decoration-style: double; text-decoration-thickness: 1px;">$39</del>`;
 
     const bundleLinks = Array.from(document.querySelectorAll(`a[href="${regularUrl}"]`));
     const priceLabels = Array.from(document.querySelectorAll('[data-yearend-full-bundle-price]'));
@@ -51,7 +52,7 @@
       <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-indigo-400/40 bg-indigo-500/10 px-5 py-4 sm:flex-row sm:items-center">
         <div>
           <p class="font-semibold text-indigo-200">${copy.title}</p>
-          <p class="mt-1 font-semibold"><del class="mr-2 font-normal text-neutral-400" aria-label="${copy.regular} $39">$39</del><strong class="text-2xl text-white">$29</strong> <span class="ml-1">${copy.details}</span></p>
+          <p class="mt-1 font-semibold">${regularPrice} <strong class="text-2xl text-white">$29</strong> <span class="ml-1">${copy.details}</span></p>
           <p class="mt-2 text-sm text-neutral-300"><time datetime="2027-01-03T23:59:00+09:00">${copy.deadline}</time></p>
           <p class="mt-1 text-xs text-neutral-400">${copy.tax}</p>
         </div>
@@ -60,7 +61,7 @@
     header.after(banner);
     const bannerLink = banner.querySelector('a');
     for (const link of bundleLinks) link.href = saleUrl;
-    for (const label of priceLabels) label.textContent = '$29';
+    for (const label of priceLabels) label.innerHTML = `${regularPrice} <strong>$29</strong>`;
 
     let timer;
     function restoreAtDeadline() {
